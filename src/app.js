@@ -1,0 +1,14 @@
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./config/swagger');
+const express = require('express');
+const contatoRoutes = require('./routes/contato.routes');
+const erroMiddleware = require('./middlewares/erro.middleware');
+
+const app = express();
+
+app.use(express.json());
+app.use('/contatos', contatoRoutes);
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use(erroMiddleware);
+
+module.exports = app;
